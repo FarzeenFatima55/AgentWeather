@@ -1,0 +1,8 @@
+target,rmse,mae,r2,naive_rmse,used
+us_aqi,13.462,9.129,0.829,26.254,model
+temperature_2m,0.89,0.665,0.984,1.044,model
+precipitation,0.005,0.002,-4.186,0.003,naive
+relative_humidity_2m,8.076,5.716,0.783,9.453,model
+uv_index,0.159,0.071,0.992,0.16,model
+wind_u,3.767,2.953,0.337,5.034,model
+wind_v,3.992,3.05,0.531,5.267,model
