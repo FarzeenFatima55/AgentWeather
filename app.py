@@ -1,6 +1,11 @@
 import pandas as pd
 import streamlit as st
 from pipeline import alerts, forecast
+import json
+import os
+from agents import workflow
+
+
 
 st.set_page_config(page_title="AgentWeather Sukkur", page_icon="🌦️", layout="wide")
 st.title("🌦️ AgentWeather Sukkur")
@@ -32,3 +37,20 @@ for i, (key, label) in enumerate(labels.items()):
 
 st.subheader("Model accuracy on the last 90 days")
 st.dataframe(pd.read_csv("metrics.csv"), hide_index=True)
+
+@st.cache_data(ttl=3600)
+def cached_report():
+    return workflow.invoke({})["report"]
+
+
+st.subheader("📰 Weather report")
+if st.button("Generate report"):
+    with st.spinner("Agents are working..."):
+        st.write(cached_report())
+
+st.subheader("🤖 Agent activity")
+if os.path.exists("agent_log.jsonl"):
+    with open("agent_log.jsonl", encoding="utf-8") as file:
+        logs = pd.DataFrame([json.loads(line) for line in file])
+    st.dataframe(logs.tail(15).iloc[::-1], hide_index=True)
+    st.metric("Failed agent calls", int((logs["status"] == "failed").sum()))

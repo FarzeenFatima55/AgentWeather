@@ -4,3 +4,6 @@ requests
 scikit-learn
 joblib
 streamlit
+langgraph
+langchain-groq
+python-dotenv
