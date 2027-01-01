@@ -54,3 +54,11 @@ if os.path.exists("agent_log.jsonl"):
         logs = pd.DataFrame([json.loads(line) for line in file])
     st.dataframe(logs.tail(15).iloc[::-1], hide_index=True)
     st.metric("Failed agent calls", int((logs["status"] == "failed").sum()))
+
+st.subheader("📉 Drift monitoring")
+if os.path.exists("drift_log.jsonl"):
+    with open("drift_log.jsonl", encoding="utf-8") as file:
+        events = pd.DataFrame([json.loads(line) for line in file])
+    st.dataframe(events.tail(10).iloc[::-1].astype(str), hide_index=True)
+else:
+    st.info("No drift checks yet. Run: python drift.py")
