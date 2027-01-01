@@ -5,6 +5,7 @@ from datetime import datetime
 from typing import TypedDict
 
 from dotenv import load_dotenv
+from prompt_toolkit import prompt
 from langchain_groq import ChatGroq
 from langgraph.graph import END, START, StateGraph
 
@@ -44,7 +45,9 @@ def alert_agent(state: State):
 def report_agent(state: State):
     prompt = (
         "Write a short news-style weather report for Sukkur, Pakistan, for the next 24 hours. "
-        "Use only the numbers and alerts below and do not invent anything. Under 150 words.\n"
+        "Use only the numbers and alerts below and do not invent anything. Under 150 words. "
+        "Units: temperature C, wind speed km/h, precipitation mm, humidity and rain probability %, "
+        "AQI is US AQI. Only min and max are given, so do not say when they happen.\n"
         f"Forecast ranges: {json.dumps(state['summary'])}\nAlerts: {state['alerts']}"
     )
     try:
