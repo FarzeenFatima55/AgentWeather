@@ -1,2 +1,3 @@
 .env
 agent_log.jsonl
+__pycache__/
