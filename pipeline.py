@@ -1,6 +1,7 @@
 """AgentWeather Sukkur: fetch data, train, forecast. Run: python pipeline.py"""
 from datetime import date, timedelta
 import joblib
+import time
 import numpy as np
 import pandas as pd
 import requests
@@ -18,8 +19,16 @@ HORIZONS = range(1, 25)
 
 
 def get(url, variables, **params):
-    r = requests.get(url, params={**LOC, "hourly": variables, **params}, timeout=120)
-    r.raise_for_status()
+    for attempt in range(4):
+        try:
+            r = requests.get(url, params={**LOC, "hourly": variables, **params}, timeout=120)
+            r.raise_for_status()
+            break
+        except requests.RequestException:
+            if attempt == 3:
+                raise
+            print(f"API request failed, retrying ({attempt + 1}/3)")
+            time.sleep(30 * (attempt + 1))
     df = pd.DataFrame(r.json()["hourly"])
     return df.assign(time=pd.to_datetime(df["time"])).set_index("time")
 
