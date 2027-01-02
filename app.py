@@ -62,3 +62,6 @@ if os.path.exists("drift_log.jsonl"):
     st.dataframe(events.tail(10).iloc[::-1].astype(str), hide_index=True)
 else:
     st.info("No drift checks yet. Run: python drift.py")
+
+from explain import show
+show()
