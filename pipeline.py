@@ -85,6 +85,8 @@ def train():
         naive = score(te["y"], te["naive"])
         use_model = ml["rmse"] < naive["rmse"]
         models[target] = model if use_model else None
+        if use_model:
+         model.fit(data.drop(columns="y"), data["y"])
         report.append({"target": target, **ml, "naive_rmse": naive["rmse"], "used": "model" if use_model else "naive"})
 
     data = dataset(df, "precipitation")
